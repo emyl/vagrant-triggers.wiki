@@ -6,7 +6,11 @@ By default the path of the `VBoxManage.exe` (`C:\Program Files\Oracle\VirtualBox
 
 If, for example, you want to start a virtual machine not managed by Vagrant before doing `vagrant up`, you could specify it (without using the `:append_to_path` option) in the following way:
 
-`config.trigger.before command, :execute => "'C:/Program Files/Oracle/VirtualBox/VBoxManage.exe' ..."`
+```
+config.trigger.before :up do
+  run "'C:/Program Files/Oracle/VirtualBox/VBoxManage.exe' ..."
+end
+```
 
 But this statement is:
 
@@ -15,4 +19,8 @@ But this statement is:
 
 Instead using the `:append_to_path` option you can simplify the `Vagrantfile` in this way:
 
-`config.trigger.before command, :execute => "vboxmanage ...", :append_to_path => ENV["VBOX_INSTALL_PATH"]`
+```
+config.trigger.before :up, :append_to_path => ENV["VBOX_INSTALL_PATH"] do
+  run "vboxmanage ..."
+end
+```
