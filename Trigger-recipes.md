@@ -21,6 +21,7 @@ Uses the ([vagrant-vbox-snapshot](https://github.com/dergachev/vagrant-vbox-snap
 
 ```ruby
 config.trigger.after [:up, :resume] do
+  # Snapshot list will return 1 if no snapshots exist
   `vagrant snapshot list`
   unless $?.exitstatus == 0
     `vagrant snapshot take Baseline`
