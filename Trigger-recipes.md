@@ -15,3 +15,16 @@ config.trigger.before :halt do
   exit unless confirm.upcase == "Y"
 end
 ```
+
+#### Create a baseline VM snapshot if no snapshots exist ([@thelateperseus](https://github.com/thelateperseus))
+Uses the ([vagrant-vbox-snapshot](https://github.com/dergachev/vagrant-vbox-snapshot)) plugin to create a baseline snapshot that we can restore to much quicker than ```vagrant destroy/up```.
+
+```ruby
+config.trigger.after [:up, :resume] do
+  `vagrant snapshot list`
+  unless $?.exitstatus == 0
+    `vagrant snapshot take Baseline`
+    @machine.ui.info("Took initial snapshot")
+  end
+end
+```
