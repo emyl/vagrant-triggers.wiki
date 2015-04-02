@@ -38,7 +38,7 @@ When a [Packer vmware-vmx](https://www.packer.io/docs/builders/vmware-vmx.html) 
   :halt => "rm -f /etc/udev/rules.d/70-persistent-net.rules",
 }.each do |command, trigger|
   config.trigger.before command, :stdout => true do
-    info "Executing #{command} action vis SSH on Vagrant box..."
+    info "Executing #{command} action via SSH on Vagrant box..."
     run  "ssh -p 2222 vagrant@localhost 'sudo #{trigger}'"
   end
 end
