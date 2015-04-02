@@ -33,7 +33,7 @@ end
 #### CentOS 6.x Using a Vagrant (vmware provider) box as a vmware-vmx packer input
 When a [Packer vmware-vmx](https://www.packer.io/docs/builders/vmware-vmx.html) builder uses the vmdk's from a Vagrant box running CentOS 6.x, packer can never get SSH access to the cloned VM. This has also been seen with a [virtualbox builder](https://github.com/mitchellh/packer/issues/866). This trigger removes the persistent network interface details whenever you do a vagrant halt; allowing the cloned packer VM to successfully get a DHCP lease with vmware and being able to actually SSH to the vagrant clone.
 
-```
+```ruby
 {
   :halt => "rm -f /etc/udev/rules.d/70-persistent-net.rules",
 }.each do |command, trigger|
