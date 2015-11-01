@@ -1,4 +1,4 @@
-**Feel free to add you own recipes in this page!**
+**Feel free to add your own recipes in this page!**
 
 #### Forward port 80 and 443 to your Vagrant box on your Mac ([@sgarbesi](https://github.com/sgarbesi))
 
